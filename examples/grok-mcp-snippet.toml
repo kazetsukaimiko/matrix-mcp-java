@@ -1,0 +1,17 @@
+# Append to ~/.grok/config.toml (or project .grok/config.toml).
+# Prefer sourcing secrets from the environment rather than hardcoding tokens.
+#
+#   source ~/.config/matrix-mcp/env
+# then start Grok from that shell, OR set env= below.
+
+[mcp_servers.matrix]
+command = "java"
+args = [
+  "-jar",
+  "/home/luna/workspace/matrix-mcp/target/matrix-mcp-1.0.0-SNAPSHOT-runner.jar",
+]
+# Uncomment and fill, or rely on already-exported env vars in the parent shell:
+# env = { MATRIX_HOMESERVER_URL = "https://matrix.org", MATRIX_USER_ID = "@bot:matrix.org", MATRIX_ACCESS_TOKEN = "syt_..." }
+enabled = true
+startup_timeout_sec = 45
+tool_timeout_sec = 120
